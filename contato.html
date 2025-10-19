@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - [Seu Nome]</title>
+    
+    <!-- Configuração do Tema e Fonte Inter -->
+    <style>
+        /* Importação e Configurações Básicas */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            --primary-color: #4f46e5; /* Indigo-600 */
+            --primary-light: #818cf8; /* Indigo-400 */
+            --bg-light: #111827; /* Gray-50 */
+            --bg-dark: #111827; /* Gray-900 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .container {
+            max-width: 1280px; /* max-w-7xl */
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Responsive Padding */
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+
+        /* Header Styling */
+        .main-header {
+            background-color: var(--bg-dark);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-group .icon {
+            width: 1.75rem; /* w-7 */
+            height: 1.75rem; /* h-7 */
+            color: var(--primary-light);
+            flex-shrink: 0;
+        }
+
+        .logo-group h1 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 800; /* font-extrabold */
+            letter-spacing: -0.025em; /* tracking-tight */
+            margin: 0;
+        }
+
+        .nav-menu {
+            margin-top: 1rem;
+        }
+        .nav-menu ul {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 0.5rem; /* space-y-2 */
+            font-size: 1.5rem; /* text-sm */
+            font-weight: 500; /* font-medium */
+            align-items: center;
+        }
+        .nav-menu a {
+            padding-bottom: 0.125rem;
+            transition: color 150ms ease-in-out;
+            color: white;
+            text-decoration: none;
+        }
+        .nav-menu a:hover {
+            color: #65f52d;
+        }
+        .nav-menu .active {
+            color: var(--primary-light);
+            border-bottom: 2px solid var(--primary-light);
+        }
+        .nav-menu .login-button {
+            background-color: var(--primary-color);
+            padding: 0.25rem 0.75rem; /* px-3 py-1 */
+            border-radius: 9999px; /* rounded-full */
+            transition: background-color 150ms ease-in-out;
+        }
+        .nav-menu .login-button:hover {
+            background-color: #4338ca; /* Indigo-700 */
+        }
+
+        /* Main Content - Shared Styles */
+        main {
+            flex-grow: 1;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h2 {
+            font-size: 3rem; /* text-5xl */
+            font-weight: 800;
+            color: white; /* Gray-900 */
+            margin-bottom: 1rem;
+        }
+        .section-title p {
+            font-size: 1.25rem; /* text-xl */
+            color: #dafc60; /* Gray-600 */
+            max-width: 48rem; /* max-w-3xl */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Contact Box Grid */
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem; /* gap-12 */
+            background-color: white;
+            padding: 2.5rem; /* p-10 */
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f3f4f6; /* border-gray-100 */
+        }
+
+        @media (min-width: 768px) { /* md breakpoint */
+            .header-content {
+                flex-direction: row;
+                gap: 2rem;
+            }
+            .nav-menu {
+                margin-top: 0;
+            }
+            .nav-menu ul {
+                flex-direction: row;
+                gap: 2rem; /* space-x-8 */
+            }
+            .contact-box {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5rem; /* lg:gap-20 */
+                padding: 4rem; /* lg:p-16 */
+            }
+        }
+
+        /* Form Styling */
+        .contact-form h3 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.875rem; /* text-sm */
+            font-weight: 500;
+            color: #374151; /* Gray-700 */
+            margin-bottom: 0.25rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem; /* px-4 py-3 */
+            border: 1px solid #d1d5db; /* Gray-300 */
+            border-radius: 0.75rem; /* rounded-xl */
+            transition: border-color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+            box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.5); /* focus:ring-2 focus:ring-indigo-500 */
+        }
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        /* Submit Button */
+        .submit-button {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem 1.5rem; /* py-3 px-6 */
+            border: none;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            font-size: 1rem;
+            font-weight: 500;
+            color: white;
+            background-color: var(--primary-color);
+            cursor: pointer;
+            transition: background-color 300ms, transform 300ms;
+        }
+        .submit-button:hover {
+            background-color: #4338ca; /* Indigo-700 */
+            transform: scale(1.01);
+        }
+
+        /* Contact Details and Social */
+        .contact-details h3 {
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .info-box {
+            background-color: #eef2ff; /* Indigo-50 */
+            padding: 1.5rem;
+            border-radius: 1rem; /* rounded-2xl */
+            margin-bottom: 2rem;
+        }
+        .info-box h3 {
+            font-size: 1.5rem; /* text-2xl */
+            color: #3730a3; /* Indigo-800 */
+            margin-bottom: 1rem;
+        }
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; /* space-y-4 */
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem; /* space-x-4 */
+            color: #4b5563; /* Gray-700 */
+        }
+        .info-item .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        .info-item p, .info-item a {
+            margin: 0;
+            line-height: 1.5;
+        }
+        .info-item a:hover {
+            color: var(--primary-color);
+        }
+        .info-item .font-semibold {
+            font-weight: 600;
+        }
+
+        /* Social Media Icons */
+        .social-links {
+            display: flex;
+            gap: 1rem; /* space-x-4 */
+        }
+        .social-link {
+            padding: 0.75rem; /* p-3 */
+            background-color: #e5e7eb; /* Gray-200 */
+            color: #1f2937; /* Gray-800 */
+            border-radius: 9999px; /* rounded-full */
+            transition: background-color 200ms, color 200ms;
+            text-decoration: none;
+            display: flex;
+        }
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .social-link .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        
+        /* Imagem de Fundo Estilizada */
+        .visual-section {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem; /* rounded-2xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .visual-section img {
+            width: 100%;
+            height: 20rem; /* md:h-80 */
+            object-fit: cover;
+            display: block;
+        }
+        .visual-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(17, 24, 39, 0.3); /* Gray-900 com 30% opacidade */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .visual-overlay p {
+            color: white;
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 600;
+            text-align: center;
+            margin: 0;
+        }
+
+
+        /* Footer Styling */
+        .main-footer {
+            background-color: var(--bg-dark);
+            color: white;
+            text-align: center;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .main-footer p {
+            font-size: 0.875rem;
+            font-weight: 300;
+            margin: 0;
+        }
+    </style>
+
+    <!-- Ícones SVG (Lucide Icons) - Mantidos com JS para injeção limpa -->
+    <script>
+        const ICONS = {
+            Mail: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.9 1.9 0 0 1-2.06 0L2 7"/></svg>`,
+            Phone: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+            MapPin: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+            LinkedIn: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
+            Github: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.37-1-3.4-.2-2.85-1.5-3.62-1.5-3.62s1.42-.58 1.5-3.62c0 0-1.0-1.8-3.62-1.5-.76-.32-1.6-.5-2.5-.5-.9 0-1.74.18-2.5.5-2.62-.27-3.62 1.5-3.62 1.5s-1.3 1.05-1.5 3.62c-.63 1.03-1 2.15-1 3.4 0 3.5 3 5.5 6 5.5-1.03.35-1.93 1-2.26 2-1.8 1.25-2.75 2-2.75 2v4"/></svg>`,
+            Globe: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20zM2 12h20"/></svg>`,
+        };
+        // Função para injetar SVG em elementos
+        function injectSvg() {
+            document.querySelectorAll('[data-icon]').forEach(el => {
+                const iconName = el.getAttribute('data-icon');
+                if (ICONS[iconName]) {
+                    el.innerHTML = ICONS[iconName];
+                }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', injectSvg);
+    </script>
+</head>
+<body>
+    
+    <div class="page-wrapper">
+        <!-- Cabeçalho (Header) -->
+        <header class="main-header">
+            <div class="container header-content">
+                <div class="logo-group">
+                    <div data-icon="MapPin" class="icon"></div>
+                    <h1>Contatos</h1>
+                </div>
+                
+                <!-- Menu de Navegação -->
+                <nav class="nav-menu">
+                    <ul>
+                        <a href="index.html">Inicio</a>
+                        <a href="projeto.html">Projetos</a>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal (Main) -->
+        <main>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Vamos Trabalhar Juntos?</h2>
+                    <p>
+                        Se você tem um projeto em mente, uma oportunidade de trabalho ou apenas quer trocar uma ideia, estou à disposição.
+                    </p>
+                </div>
+
+                <!-- Seção de Contato - Layout de Duas Colunas (Desktop) / Empilhado (Mobile) -->
+                <div class="contact-box">
+                    
+                    <!-- Coluna 1: Formulário de Contato -->
+                    <div class="contact-form">
+                        <h3>Envie uma Mensagem</h3>
+                        <form action="#" method="POST">
+                            <!-- Campo Nome -->
+                            <div class="form-group">
+                                <label for="name">Nome Completo</label>
+                                <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                            </div>
+                            
+                            <!-- Campo Email -->
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
+                            </div>
+
+                            <!-- Campo Mensagem -->
+                            <div class="form-group">
+                                <label for="message">Mensagem</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Descreva seu projeto ou questão..." required></textarea>
+                            </div>
+                            
+                            <!-- Botão Enviar -->
+                            <button type="submit" class="submit-button">
+                                Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Coluna 2: Informações de Contato e Imagem -->
+                    <div class="contact-details">
+                        <div class="info-box">
+                            <h3>Informações de Contato</h3>
+                            <ul class="info-list">
+                                <!-- Email -->
+                                <li class="info-item">
+                                    <div data-icon="Mail" class="icon"></div>
+                                    <div>
+                                        <p class="font-semibold">Email Principal</p>
+                                        <a href="mailto:seu.email@dominio.com" class="break-words">santosmoisespecuaria@gmail.com</a>
+                                    </div>
+                                </li>
+                                <!-- Telefone -->
+                                <li class="info-item">
+                                    <div data-icon="Phone" class="icon"></div>
+                                    <div>
+                                        <p class="font-semibold">Telefone/WhatsApp</p>
+                                        <a href="tel:+5511999999999">(+55) 48996968210</a>
+                                    </div>
+                                </li>
+                                <!-- Localização -->
+                                <li class="info-item">
+                                    <div data-icon="MapPin" class="icon"></div>
+                                    <div>
+                                        <p class="font-semibold">Base</p>
+                                        <p>Florianópolis, Brasil (Remoto)</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Redes Sociais -->
+                        <div class="social-section" style="margin-bottom: 2rem;">
+                            <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">Conecte-se</h3>
+                            <div class="social-links">
+                                <!-- LinkedIn -->
+
+
+                                <a href="https://www.linkedin.com/in/mois%C3%A9s-oliveira-santos-6a576916b/" target="_blank" aria-label="LinkedIn" class="social-link">
+                                    <div data-icon="LinkedIn" class="icon"></div>
+                                </a>
+                                <!-- GitHub -->
+                                <a href="#" target="_blank" aria-label="GitHub" class="social-link">
+                                    <div data-icon="Github" class="icon"></div>
+                                </a>
+                                <!-- Exemplo de Outra Rede (Opcional) -->
+                                <a href="#" target="_blank" aria-label="Portfólio" class="social-link">
+                                    <div data-icon="Globe" class="icon"></div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Imagem de Fundo (Seção Visual) -->
+                        <div class="visual-section">
+                            <img src="https://placehold.co/800x600/1e293b/FFFFFF?text=Seja+Proativo" 
+                                alt="Imagem de um profissional trabalhando, simbolizando contato" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e293b/FFFFFF?text=Seja+Proativo';">
+                            <div class="visual-overlay">
+                                <p>Vamos transformar sua ideia em realidade.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Rodapé (Footer) -->
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 Moisés Oliveira. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
